@@ -1,0 +1,38 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f8fafc;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    /* guessed */
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 14px 18px;
+    text-align: left;
+}
+
+th {
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    /* guessed */
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+    /* guessed */
+}
+
+td {
+    background: #fff;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    /* guessed */
+    transition: background 0.2s;
+    /* guessed */
+}
+
+tr:hover td {
+    background: #e0e7ff;
+}

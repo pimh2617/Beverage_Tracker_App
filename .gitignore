@@ -1,0 +1,13 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Local hand-in copies (zip may contain old credentials, .backup is a database dump)
+Beverage_Tracker_App_Send/

@@ -1,0 +1,25 @@
+<table border="1" cellpadding="10" cellspacing="0" width="350">
+    <tr>
+        <td>Id</td>
+        <td>{{transaction.transactionId}}</td>
+    </tr>
+    <tr>
+        <td>User Id</td>
+        <td>{{transaction.userId}}</td>
+    </tr>
+    <tr>
+        <td>Beverage Id</td>
+        <td>{{transaction.beverageId}}</td>
+    </tr>
+    <tr>
+        <td>Transaction Date</td>
+        <td>{{transaction.transactionDate}}</td>
+    </tr>
+    <tr>
+        <td>Quantity</td>
+        <td>{{transaction.quantity}}</td>
+    </tr>
+    <tr>
+        <div><button (click)="deleteTransaction()">Delete</button></div>
+    </tr>
+</table>

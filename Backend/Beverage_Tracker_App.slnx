@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Beverage_Tracker_App.API/Beverage_Tracker_App.API.csproj" />
+  <Project Path="Beverage_Tracker_App.Model/Beverage_Tracker_App.Model.csproj" />
+</Solution>
