@@ -1,0 +1,94 @@
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top button {
+    margin-left: 10px;
+}
+
+.content {
+    display: flex;
+    gap: 20px;
+}
+
+.drinks {
+    flex: 1;
+}
+
+details {
+    margin-top: 20px;
+}
+
+summary {
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: whitesmoke;
+    border-radius: 10px;
+}
+
+details .grid {
+    margin-top: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.tile {
+    padding: 15px;
+    border: 2px solid whitesmoke;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.tile div {
+    margin-top: 8px;
+}
+
+.quantity {
+    display: inline-block;
+    width: 30px;
+    font-size: 20px;
+}
+
+.sold-out {
+    color: red;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.report {
+    width: 260px;
+    padding: 10px;
+    background-color: whitesmoke;
+    border-radius: 10px;
+}
+
+.submit {
+    margin-top: 20px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report {
+        width: auto;
+    }
+}

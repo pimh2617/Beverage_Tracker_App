@@ -9,4 +9,5 @@ public class User
     public int UserPin { get; set; }
     public int LocationId { get; set; }
     public long Amount { get; set; }
+    public bool IsAdmin { get; set; }
 }

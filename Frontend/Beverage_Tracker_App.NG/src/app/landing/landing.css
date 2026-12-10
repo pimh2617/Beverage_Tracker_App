@@ -1,0 +1,33 @@
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.login {
+    text-align: center;
+}
+
+.login select {
+    width: 250px;
+}
+
+.pin {
+    width: 40px;
+    height: 40px;
+    margin: 5px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.login button {
+    margin-top: 20px;
+}
+
+.error {
+    color: red;
+}
+
+.bottom {
+    text-align: right;
+}

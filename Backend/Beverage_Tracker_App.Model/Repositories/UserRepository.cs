@@ -30,7 +30,8 @@ public class UserRepository : BaseRepository
                         UserName = data["user_name"].ToString(),
                         UserPin = Convert.ToInt32(data["user_pin"]),
                         LocationId = Convert.ToInt32(data["location_id"]),
-                        Amount = Convert.ToInt64(data["amount"])
+                        Amount = Convert.ToInt64(data["amount"]),
+                        IsAdmin = Convert.ToBoolean(data["is_admin"])
                     };
                 }
             }
@@ -63,7 +64,8 @@ public class UserRepository : BaseRepository
                         UserName = data["user_name"].ToString(),
                         UserPin = Convert.ToInt32(data["user_pin"]),
                         LocationId = Convert.ToInt32(data["location_id"]),
-                        Amount = Convert.ToInt64(data["amount"])
+                        Amount = Convert.ToInt64(data["amount"]),
+                        IsAdmin = Convert.ToBoolean(data["is_admin"])
                     };
                     users.Add(u);
                 }
@@ -113,13 +115,15 @@ update users set
 user_name=@user_name,
 user_pin=@user_pin,
 location_id=@location_id,
-amount=@amount
+amount=@amount,
+is_admin=@is_admin
 where
 user_id = @id";
         cmd.Parameters.AddWithValue("@user_name", NpgsqlDbType.Varchar, u.UserName);
         cmd.Parameters.AddWithValue("@user_pin", NpgsqlDbType.Numeric, u.UserPin);
         cmd.Parameters.AddWithValue("@location_id", NpgsqlDbType.Numeric, u.LocationId);
         cmd.Parameters.AddWithValue("@amount", NpgsqlDbType.Numeric, u.Amount);
+        cmd.Parameters.AddWithValue("@is_admin", NpgsqlDbType.Boolean, u.IsAdmin);
         cmd.Parameters.AddWithValue("@id", NpgsqlDbType.Numeric, u.UserId);
         bool result = UpdateData(dbConn, cmd);
         return result;

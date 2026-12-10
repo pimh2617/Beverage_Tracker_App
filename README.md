@@ -1,48 +1,36 @@
 # Beverage Tracker App
 
-A small web app for tracking beverages, fridge stock, locations, users and purchase transactions.
+App for tracking drinks taken from the office fridge.
 
-```
-Angular frontend (localhost:4200) ──HTTP──> ASP.NET Core API (localhost:5118) ──SQL──> PostgreSQL (localhost:5432)
-```
+- Backend: ASP.NET Core Web API (Backend folder)
+- Frontend: Angular (Frontend folder)
+- Database: PostgreSQL
 
-| Folder | Contents |
-|---|---|
-| `Backend/Beverage_Tracker_App.API` | ASP.NET Core Web API (controllers, Swagger) |
-| `Backend/Beverage_Tracker_App.Model` | Entities and repositories (Npgsql, plain SQL) |
-| `Frontend/Beverage_Tracker_App.NG` | Angular frontend (list pages, cards, HTTP services) |
+## How to run
 
-## Prerequisites
+### 1. Database
 
-- [.NET SDK 10](https://dotnet.microsoft.com/download)
-- [Node.js](https://nodejs.org/) (LTS) and npm
-- [PostgreSQL](https://www.postgresql.org/download/)
-
-## 1. Database
-
-Create a PostgreSQL database named `Beverage_Tracker_App` with these tables:
+Create a database called `Beverage_Tracker_App_Final` in pgAdmin. Open the Query Tool and run `beverage_tracker_final.sql`.
 
 | Table | Columns |
 |---|---|
 | `beverages` | `beverage_id`, `beverage_name`, `price` |
 | `locations` | `location_id`, `location_name` |
 | `fridge` | `fridge_id`, `location_id`, `beverage_id`, `stock` |
-| `users` | `user_id`, `user_name`, `user_pin`, `location_id`, `amount` |
+| `users` | `user_id`, `user_name`, `user_pin`, `location_id`, `amount`, `is_admin` |
 | `transactions` | `transaction_id`, `transaction_date`, `user_id`, `beverage_id`, `quantity` |
 
-## 2. Backend
-
-The connection string in `appsettings.json` contains the placeholder `YOUR_PASSWORD`. Keep your real password out of the repository by storing it as a user secret:
+### 2. Backend
 
 ```bash
 cd Backend/Beverage_Tracker_App.API
-dotnet user-secrets set "ConnectionStrings:AppProgDb" "Host=localhost;Port=5432;Username=postgres;Password=<your password>;Database=Beverage_Tracker_App"
+dotnet user-secrets set "ConnectionStrings:AppProgDb" "Host=localhost;Port=5432;Username=postgres;Password=<your password>;Database=Beverage_Tracker_App_Final"
 dotnet run --launch-profile http
 ```
 
-The API runs on http://localhost:5118. Swagger UI is available at http://localhost:5118/swagger.
+Swagger: http://localhost:5118/swagger
 
-## 3. Frontend
+### 3. Frontend
 
 ```bash
 cd Frontend/Beverage_Tracker_App.NG
@@ -50,21 +38,12 @@ npm install
 npm start
 ```
 
-Open http://localhost:4200 and use the navigation links to view the lists.
+Open http://localhost:4200
 
-## API endpoints
+## Test users
 
-Every resource supports the same operations:
-
-| Method | Route | Action |
-|---|---|---|
-| `GET` | `/api/{resource}` | List all |
-| `GET` | `/api/{resource}/{id}` | Get one |
-| `POST` | `/api/{resource}` | Create |
-| `PUT` | `/api/{resource}` | Update |
-| `DELETE` | `/api/{resource}/{id}` | Delete |
-
-Resources: `beverages`, `fridge`, `location`, `transactions`, `user`.
+- Anna Schmidt, PIN 1234 (admin)
+- Ben Miller, PIN 4321
 
 ## Troubleshooting
 

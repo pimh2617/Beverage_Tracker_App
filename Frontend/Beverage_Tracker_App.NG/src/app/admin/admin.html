@@ -1,0 +1,126 @@
+<div class="page">
+    <div class="top">
+        <h1>Admin Page</h1>
+        @if (user && user.isAdmin) {
+        <div>
+            Fridge:
+            <select [(ngModel)]="locationId" (ngModelChange)="changeLocation()">
+                @for (location of locations; track location.locationId) {
+                <option [ngValue]="location.locationId">{{location.locationName}}</option>
+                }
+            </select>
+        </div>
+        }
+    </div>
+
+    @if (user && !user.isAdmin) {
+    <p>Only admins can see this page.</p>
+    }
+
+    @if (user && user.isAdmin) {
+    @if (message) {
+    <p class="message">{{message}}</p>
+    }
+
+    <div class="content">
+        <div class="units">
+            <h2>Current Units</h2>
+            <div class="grid">
+                @for (fridge of fridges; track fridge.fridgeId) {
+                @if (fridge.stock > 0) {
+                <div class="tile">
+                    <strong>{{getBeverageName(fridge.beverageId)}}</strong>
+                    <div>Stock: <input type="number" [(ngModel)]="fridge.stock"></div>
+                    <button (click)="save(fridge)">Save</button>
+                </div>
+                }
+                }
+            </div>
+
+            <details>
+                <summary>Out of Stock - Add New Units</summary>
+                <div class="grid">
+                    @for (beverage of beverages; track beverage.beverageId) {
+                    @if (getStock(beverage.beverageId) == 0) {
+                    <div class="tile">
+                        <strong>{{beverage.beverageName}}</strong>
+                        <div class="sold-out">SO</div>
+                        <div>Units: <input type="number" [(ngModel)]="newUnits[$index]"></div>
+                        <button (click)="addUnits($index)">Add</button>
+                    </div>
+                    }
+                    }
+                </div>
+            </details>
+
+            <details>
+                <summary>Prices</summary>
+                <div class="grid">
+                    @for (beverage of beverages; track beverage.beverageId) {
+                    <div class="tile">
+                        <strong>{{beverage.beverageName}}</strong>
+                        <div>Price: <input type="number" [(ngModel)]="beverage.price"> kr</div>
+                        <button (click)="savePrice(beverage)">Save</button>
+                    </div>
+                    }
+                </div>
+            </details>
+        </div>
+
+        <div class="users">
+            <h2>Users</h2>
+            <p class="note">All time number of drinks</p>
+            @for (person of users; track person.userId) {
+            <div class="user" (click)="selectUser(person)">
+                {{person.userName}} <strong>{{getUserCount(person.userId)}}</strong>
+            </div>
+            }
+        </div>
+
+        @if (selectedUser) {
+        <div class="items">
+            <h2>{{selectedUser.userName}}</h2>
+            <h3>Drink breakdown</h3>
+            @for (beverage of beverages; track beverage.beverageId) {
+            @if (getUserItemCount(selectedUser.userId, beverage.beverageId) > 0) {
+            <div>{{beverage.beverageName}} {{getUserItemCount(selectedUser.userId, beverage.beverageId)}}</div>
+            }
+            }
+            <h3>Admin privileges</h3>
+            <p>Admin: {{selectedUser.isAdmin ? 'Yes' : 'No'}}</p>
+            @if (selectedUser.userId != user.userId) {
+            @if (selectedUser.isAdmin) {
+            <button (click)="toggleAdmin(selectedUser)">Remove admin</button>
+            } @else {
+            <button (click)="toggleAdmin(selectedUser)">Make admin</button>
+            }
+            }
+        </div>
+        }
+    </div>
+
+    <details>
+        <summary>All Transactions</summary>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>User</th>
+                <th>Beverage</th>
+                <th>Quantity</th>
+                <th></th>
+            </tr>
+            @for (t of transactions; track t.transactionId) {
+            <tr>
+                <td>{{t.transactionDate | date:'dd-MM-yyyy HH:mm'}}</td>
+                <td>{{getUserName(t.userId)}}</td>
+                <td>{{getBeverageName(t.beverageId)}}</td>
+                <td>{{t.quantity}}</td>
+                <td><button (click)="deleteTransaction(t)">Delete</button></td>
+            </tr>
+            }
+        </table>
+    </details>
+    }
+
+    <button (click)="back()">Back</button>
+</div>

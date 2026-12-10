@@ -1,0 +1,67 @@
+<div class="page">
+    <div class="top">
+        @if (user) {
+        <h1>Hello {{user.userName}}</h1>
+        }
+        <div>
+            Fridge:
+            <select [(ngModel)]="locationId" (ngModelChange)="changeLocation()">
+                @for (location of locations; track location.locationId) {
+                <option [ngValue]="location.locationId">{{location.locationName}}</option>
+                }
+            </select>
+            <button (click)="logout()">Log out</button>
+            @if (user && user.isAdmin) {
+            <button (click)="goToAdmin()">&#9881;</button>
+            }
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="drinks">
+            <div class="grid">
+                @for (beverage of beverages; track beverage.beverageId) {
+                @if (getStock(beverage.beverageId) > 0) {
+                <div class="tile">
+                    <strong>{{beverage.beverageName}}</strong>
+                    <div>{{beverage.price}} kr</div>
+                    <div>
+                        <button (click)="remove($index)">-</button>
+                        <span class="quantity">{{quantities[$index]}}</span>
+                        <button (click)="add($index)">+</button>
+                    </div>
+                </div>
+                }
+                }
+            </div>
+
+            <details>
+                <summary>Out of stock ({{getOutOfStockCount()}})</summary>
+                <div class="grid">
+                    @for (beverage of beverages; track beverage.beverageId) {
+                    @if (getStock(beverage.beverageId) == 0) {
+                    <div class="tile">
+                        <strong>{{beverage.beverageName}}</strong>
+                        <div>{{beverage.price}} kr</div>
+                        <div class="sold-out">SO</div>
+                    </div>
+                    }
+                    }
+                </div>
+            </details>
+        </div>
+
+        <div class="report">
+            <h3>Your report</h3>
+            <p>Drinks this month: <strong>{{getConsumedThisMonth()}}</strong></p>
+            <p>Cost this month: <strong>{{getCostThisMonth()}} kr</strong></p>
+            <p>Cost all time: <strong>{{getCostAllTime()}} kr</strong></p>
+            <p>Favorite drink (all time): <strong>{{getFavorite()}}</strong></p>
+            <p>Leaderboard this month: <strong>#{{getLeaderboardPosition()}} of {{users.length}}</strong></p>
+        </div>
+    </div>
+
+    <div class="submit">
+        <button [disabled]="getTotalItems() == 0" (click)="submit()">Submit</button>
+    </div>
+</div>

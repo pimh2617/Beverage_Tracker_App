@@ -1,0 +1,41 @@
+<div class="page">
+    <div class="top">
+        <h1>Beverage App</h1>
+        <div>
+            Fridge:
+            <select [(ngModel)]="locationId" (ngModelChange)="changeLocation()">
+                @for (location of locations; track location.locationId) {
+                <option [ngValue]="location.locationId">{{location.locationName}}</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="login">
+        <h2>User</h2>
+        <select [(ngModel)]="selectedUserId">
+            <option [ngValue]="0">Choose user...</option>
+            @for (user of users; track user.userId) {
+            <option [ngValue]="user.userId">{{user.userName}}</option>
+            }
+        </select>
+
+        <h2>PIN</h2>
+        <div>
+            <input #box1 class="pin" type="password" maxlength="1" [(ngModel)]="pin1" (input)="nextBox(pin1, box2)">
+            <input #box2 class="pin" type="password" maxlength="1" [(ngModel)]="pin2" (input)="nextBox(pin2, box3)" (keydown.backspace)="previousBox(pin2, box1)">
+            <input #box3 class="pin" type="password" maxlength="1" [(ngModel)]="pin3" (input)="nextBox(pin3, box4)" (keydown.backspace)="previousBox(pin3, box2)">
+            <input #box4 class="pin" type="password" maxlength="1" [(ngModel)]="pin4" (keydown.backspace)="previousBox(pin4, box3)">
+        </div>
+
+        @if (error) {
+        <p class="error">{{error}}</p>
+        }
+
+        <button (click)="unlock()">&#128274; Unlock</button>
+    </div>
+
+    <div class="bottom">
+        <button (click)="goToLeaderboard()">LB</button>
+    </div>
+</div>

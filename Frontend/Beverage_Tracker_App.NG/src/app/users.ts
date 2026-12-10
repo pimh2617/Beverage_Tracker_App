@@ -4,4 +4,5 @@ export interface Users {
     userPin: number;
     locationId: number;
     amount: number;
+    isAdmin: boolean;
 }

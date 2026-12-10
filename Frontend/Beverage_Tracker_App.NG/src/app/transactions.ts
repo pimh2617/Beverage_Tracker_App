@@ -1,6 +1,6 @@
 export interface Transactions {
     transactionId: number;
-    transactionDate: Date;
+    transactionDate: string;
     userId: number;
     beverageId: number;
     quantity: number;

@@ -1,0 +1,11 @@
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li {
+    padding: 10px;
+    font-size: 20px;
+    border-bottom: 1px solid rgb(198, 198, 198);
+}

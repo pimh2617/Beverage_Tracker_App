@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+    margin: 0;
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+.page {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 7px;
+    background-color: #d62828;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: #bbbbbb;
+    cursor: default;
+}
+
+select,
+input {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 7px;
+}
