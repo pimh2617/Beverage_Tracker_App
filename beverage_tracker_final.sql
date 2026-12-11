@@ -2,7 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict fKlOKMWMi9dbgnBgCdwEplH0Taw8sKbZhBUYvfr8oaQUF602uyfiseHPiOZW6pP
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -12,7 +11,6 @@
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
-SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -459,5 +457,4 @@ ALTER TABLE ONLY public.users
 -- PostgreSQL database dump complete
 --
 
-\unrestrict fKlOKMWMi9dbgnBgCdwEplH0Taw8sKbZhBUYvfr8oaQUF602uyfiseHPiOZW6pP
 
